@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport de visite — Tezenis Toulouse Blagnac</title>
+<style>
+:root{--rose:#E8496A;--rose2:#C73558;--rosebg:#FFF0F3;--rosemid:#FDDDE5;--dk:#111827;--bd:#374151;--mu:#6B7280;--br:#E5E7EB;--bg:#F9FAFB;--wh:#FFFFFF;--gr:#059669;--grbg:#ECFDF5;--or:#D97706;--orbg:#FFFBEB;--rd:#DC2626;--rdbg:#FEF2F2;--bl:#2563EB;--blbg:#EFF6FF;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--dk);min-height:100vh;}
+.hdr{background:var(--wh);border-bottom:1px solid var(--br);padding:14px 22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:50;}
+.hbrand{display:flex;align-items:center;gap:10px;}
+.hlogo{width:32px;height:32px;background:var(--rose);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:white;}
+.hname{font-size:13px;font-weight:800;color:var(--dk);}
+.hsub{font-size:11px;color:var(--mu);}
+.hbadge{background:var(--rosebg);border:1px solid var(--rosemid);border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;color:var(--rose);}
+.hero{background:var(--rose);color:white;padding:30px 22px;}
+.hinner{max-width:700px;margin:0 auto;}
+.heyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7;margin-bottom:7px;}
+.hh1{font-size:24px;font-weight:900;line-height:1.2;margin-bottom:10px;}
+.hpills{display:flex;gap:8px;flex-wrap:wrap;}
+.hpill{background:rgba(255,255,255,.18);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:500;}
+.page{max-width:700px;margin:0 auto;padding:0 20px 60px;}
+.sec{padding:24px 0 14px;}
+.sechead{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+.secnum{font-size:11px;font-weight:700;color:white;background:var(--rose);border-radius:20px;padding:3px 10px;white-space:nowrap;}
+.sectitle{font-size:17px;font-weight:800;color:var(--dk);}
+.secdesc{font-size:13px;color:var(--mu);margin-bottom:14px;}
+.cclient{background:var(--wh);border:1px solid var(--br);border-left:4px solid var(--rose);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+.cceye{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--rose);margin-bottom:5px;}
+.ccquote{font-size:14px;color:var(--dk);line-height:1.7;white-space:pre-wrap;}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;}
+.ccard{background:var(--wh);border:1px solid var(--br);border-radius:12px;padding:18px;}
+.cnnum{font-size:38px;font-weight:900;color:var(--rosemid);line-height:1;margin-bottom:9px;}
+.cntitle{font-size:13px;font-weight:700;color:var(--dk);margin-bottom:5px;line-height:1.4;}
+.cnbody{font-size:12px;color:var(--mu);line-height:1.55;}
+.plancard{background:var(--wh);border:1px solid var(--br);border-radius:12px;overflow:hidden;}
+.planhd{background:var(--dk);padding:13px 17px;}
+.planhdtitle{font-size:13px;font-weight:700;color:white;}
+.planhdsub{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;}
+.planbd{padding:18px;font-size:13px;color:var(--bd);line-height:1.8;white-space:pre-wrap;}
+.acc-wrap{display:flex;flex-direction:column;gap:8px;}
+.acc-item{background:var(--wh);border:1.5px solid var(--br);border-radius:14px;overflow:hidden;transition:border-color .2s;}
+.acc-item.open{border-color:var(--rose);}
+.acc-btn{width:100%;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;background:none;border:none;font-family:inherit;text-align:left;}
+.acc-btn:hover{background:var(--bg);}
+.acc-icon{font-size:22px;flex-shrink:0;}
+.acc-meta{flex:1;}
+.acc-cat{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--rose);margin-bottom:2px;}
+.acc-title{font-size:14px;font-weight:700;color:var(--dk);}
+.acc-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.sdot{width:8px;height:8px;border-radius:50%;}
+.sdot.pos{background:var(--gr);}.sdot.mid{background:var(--or);}.sdot.neg{background:var(--rd);}.sdot.neutral{background:var(--br);}
+.stxt{font-size:10px;font-weight:600;}
+.stxt.pos{color:var(--gr);}.stxt.mid{color:var(--or);}.stxt.neg{color:var(--rd);}.stxt.neutral{color:var(--mu);}
+.chevron{font-size:12px;color:var(--mu);transition:transform .25s;margin-left:6px;}
+.acc-item.open .chevron{transform:rotate(180deg);}
+.acc-body{display:none;padding:4px 18px 18px;border-top:1px solid var(--br);}
+.acc-item.open .acc-body{display:block;}
+.msec{margin-top:16px;margin-bottom:4px;}
+.mlbl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--br);}
+.mlbl.dr{color:var(--bl);border-color:#BFDBFE;}
+.mtxt{font-size:13px;color:var(--bd);line-height:1.7;background:var(--bg);border-radius:8px;padding:11px 13px;white-space:pre-wrap;}
+.mtxt.dr{background:var(--blbg);border-left:3px solid var(--bl);color:#1E3A8A;}
+.evlist{display:flex;flex-direction:column;}
+.evitem{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bg);}
+.evitem:last-child{border-bottom:none;}
+.evdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.evdot.pos{background:var(--gr);}.evdot.mid{background:var(--or);}.evdot.neg{background:var(--rd);}.evdot.none{background:var(--br);}
+.evlbl{font-size:13px;color:var(--bd);flex:1;line-height:1.4;}
+.evbadge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+.evbadge.pos{background:var(--grbg);color:var(--gr);}
+.evbadge.mid{background:var(--orbg);color:var(--or);}
+.evbadge.neg{background:var(--rdbg);color:var(--rd);}
+.evbadge.none{background:var(--bg);color:var(--mu);}
+.cklist{display:flex;flex-direction:column;gap:6px;}
+.ckitem{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--bd);line-height:1.4;}
+.ckv{color:var(--gr);font-weight:700;flex-shrink:0;}
+.qitem{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bg);}
+.qitem:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.qq{font-size:11px;font-weight:600;color:var(--mu);margin-bottom:4px;}
+.qa{font-size:13px;color:var(--bd);line-height:1.6;white-space:pre-wrap;}
+.foot{border-top:1px solid var(--br);padding:22px;text-align:center;background:var(--wh);margin-top:40px;}
+.footname{font-size:15px;font-weight:900;color:var(--rose);letter-spacing:.05em;}
+.footdate{font-size:11px;color:var(--mu);margin-top:3px;}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hbrand">
+    <div class="hlogo">T</div>
+    <div>
+      <div class="hname">TEZENIS</div>
+      <div class="hsub">Toulouse Blagnac</div>
+    </div>
+  </div>
+  <div class="hbadge">Visite incognito · DR</div>
+</div>
+
+<div class="hero">
+  <div class="hinner">
+    <div class="heyebrow">Rapport de visite terrain</div>
+    <div class="hh1">Tezenis — Toulouse Blagnac</div>
+    <div class="hpills">
+      <div class="hpill">mardi 31 mars 2026</div>
+      <div class="hpill">Candidature Youenn Thomas — Directeur Régional</div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- 01 CLIENT -->
+  <div class="sec">
+    <div class="sechead"><span class="secnum">01</span><div class="sectitle">Ce que j'ai vécu comme client</div></div>
+    <p class="secdesc">Ressenti brut avant toute grille d'analyse</p>
+    <div class="cclient">
+      <div class="cceye">Synthèse client</div>
+      <div class="ccquote">Le magasin est propre, les abords soignés, l'entrée donne envie de pousser la porte.
+La vitrine Natural Lifting est lisible, bien signée, le prix est visible. C'est une bonne base.
+
+Ce qui m'a convaincu que l'équipe a du potentiel : la vendeuse ne s'est pas contentée de me pointer un rayon. Elle s'est déplacée, elle m'a accompagné. Ce réflexe de service, c'est ce que nous recherchons, il faut le cultiver.
+
+Ce qu'il reste à travailler : l'accueil depuis la caisse crée une distance. Et en fin d'échange, face à une demande qu'elle ne savait pas satisfaire, elle m'a orienté vers un concurrent. Il faut transformer ce mauvais réflexe : une équipe formée sur l'argumentation produit et les alternatives internes ne laisse pas partir un client.</div>
+    </div>
+  </div>
+
+  <!-- 02 CONSTATS -->
+  <div class="sec">
+    <div class="sechead"><span class="secnum">02</span><div class="sectitle">Ce que j'ai observé</div></div>
+    <p class="secdesc">Les constats structurants de cette visite</p>
+    <div class="cgrid">
+      <div class="ccard">
+        <div class="cnnum">01</div>
+        <div class="cntitle">Relation clientèle</div>
+        <div class="cnbody">Accueil présent mais distant. Accompagnement physique positif. Orientation vers la concurrence : signal négatif fort.</div>
+      </div>
+      <div class="ccard">
+        <div class="cnnum">02</div>
+        <div class="cntitle">Merchandising et comm marque</div>
+        <div class="cnbody">Natural Lifting bien signé en vitrine. Maillots de bain absents de la scène d'entrée alors que la marque les pousse. Bacs et portants en déficit de tenue.</div>
+      </div>
+      <div class="ccard">
+        <div class="cnnum">03</div>
+        <div class="cntitle">Formation store et équipe</div>
+        <div class="cnbody">Posture de service partielle. Pas de vente additionnelle. Manager absent. Réassort en attente malgré le flux faible.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 PLAN -->
+  <div class="sec">
+    <div class="sechead"><span class="secnum">03</span><div class="sectitle">Ce que je ferais</div></div>
+    <p class="secdesc">Plan d'action DR — priorisé sur 30 jours</p>
+    <div class="plancard">
+      <div class="planhd">
+        <div class="planhdtitle">Plan d'action 30 jours</div>
+        <div class="planhdsub">Quick wins · Court terme · Travail de fond</div>
+      </div>
+      <div class="planbd">Quick wins (48h)
+
+→ Remise à niveau du pliage sur tous les univers (standard unique)
+→ Recalibrage des tailles : regroupement logique, lisibilité immédiate
+→ Désencombrement des tables et portants (suppression surdensité)
+→ Vérification prix / étiquettes / cohérence affichage
+→ Contrôle propreté cabine + zone caisse
+
+Court terme (2 semaines)
+
+→ Diagnostic structuré du point de vente : trafic / transformation / panier moyen / top 20 produits magasin vs national / ruptures récurrentes
+→ Analyse équipe : compétences, posture de vente, connaissance produit
+→ Réunion magasin animée par le SM : "Back to basics" — standards d'accueil, accompagnement cabine, vente complémentaire, tenue irréprochable du magasin
+→ Mise en place d'un rituel quotidien 10 min : priorités jour + focus produit
+→ Planification hebdomadaire orientée flux clients
+→ Réactivation indicateurs équipe simples (PA, TT, PM)
+
+Travail de fond (1 mois)
+
+→ Merchandising aligné avec la stratégie Tezenis : le bon produit à la bonne place selon les préconisations de la marque
+→ Pilotage mensuel KPI : taux de transformation, PA, PM, disponibilité tailles cœur de gamme, ajustement assortiment local si écarts forts avec demande réelle
+→ Plan d'accompagnement du SM : posture managériale, exigence standards, suivi performance équipe
+
+Indicateurs de succès
+→ Amélioration lisibilité magasin immédiate
+→ Hausse taux de transformation
+→ Augmentation PA via vente associée
+→ Réduction ruptures tailles clés
+→ Amélioration note Google de la boutique</div>
+    </div>
+  </div>
+
+  <!-- 04 DETAIL -->
+  <div class="sec">
+    <div class="sechead"><span class="secnum">04</span><div class="sectitle">Détail de la visite</div></div>
+    <p class="secdesc">Déplie chaque bloc pour explorer les observations complètes</p>
+    <div class="acc-wrap">
+
+      <!-- Digital -->
+      <div class="acc-item" id="a1">
+        <button class="acc-btn" onclick="tog('a1')">
+          <span class="acc-icon">📱</span>
+          <div class="acc-meta">
+            <div class="acc-cat">Avant visite</div>
+            <div class="acc-title">Check digital</div>
+          </div>
+          <div class="acc-right"><span class="sdot neutral"></span><span class="stxt neutral">Contexte</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="msec">
+            <div class="mlbl">Éléments vérifiés en ligne</div>
+            <div class="cklist">
+              <div class="ckitem"><span class="ckv">✓</span>Homepage tezenis.com FR : quelle mise en avant principale ?</div>
+              <div class="ckitem"><span class="ckv">✓</span>Natural Lifting présent ? Prix affiché, visuel utilisé ?</div>
+              <div class="ckitem"><span class="ckv">✓</span>Maillots de bain : zone dédiée ? Quelle campagne visuelle ?</div>
+              <div class="ckitem"><span class="ckv">✓</span>Instagram @tezenis_france : dernier post — quel produit, quel ton ?</div>
+              <div class="ckitem"><span class="ckv">✓</span>Opération promo en cours ? (code, bundle, -X%…)</div>
+              <div class="ckitem"><span class="ckv">✓</span>Click &amp; Collect disponible sur ce magasin ?</div>
+              <div class="ckitem"><span class="ckv">✓</span>Application Tezenis : notification ou banner visible ?</div>
+            </div>
+          </div>
+          <div class="msec">
+            <div class="mlbl">Notes</div>
+            <div class="mtxt">D&apos;après les publications sur l&apos;application TEZENIS et les réseaux sociaux, je dois retrouver les produits &laquo;&nbsp;Natural Lifting&nbsp;&raquo;, la nouvelle collection de maillots de bains et les &laquo;&nbsp;culottes iconiques&nbsp;&raquo;.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client -->
+      <div class="acc-item" id="a2">
+        <button class="acc-btn" onclick="tog('a2')">
+          <span class="acc-icon">🚶</span>
+          <div class="acc-meta">
+            <div class="acc-cat">Client</div>
+            <div class="acc-title">Perception client</div>
+          </div>
+          <div class="acc-right"><span class="sdot mid"></span><span class="stxt mid">Mitigé</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="msec">
+            <div class="mlbl">Questions client</div>
+            <div class="qitem">
+              <div class="qq">Premier ressenti en approchant le magasin ?</div>
+              <div class="qa">Galerie moderne et lumineuse, l'entrée et la vitrine ont l'air assez étroites, le magasin est travaillé en profondeur.</div>
+            </div>
+            <div class="qitem">
+              <div class="qq">La vitrine dit quoi en 3 secondes ?</div>
+              <div class="qa">Mise en avant de la nouvelle gamme de modèles de soutiens-gorge : Natural Lifting via 2 bustes portant les produits, prix de lancement 14,99€, PLV rose fushia. À première vue la vitrine est réalisée correctement, pas de détails chocs (poussière, produit mal mis…) l'éclairage est concentré sur les bustes.</div>
+            </div>
+            <div class="qitem">
+              <div class="qq">En entrant : tu te sens accueilli ?</div>
+              <div class="qa">L'équipe = 2 vendeuses sont en caisse, je suis le seul client. J'ai un bonjour immédiat.</div>
+            </div>
+            <div class="qitem">
+              <div class="qq">Tu trouves facilement ce que tu cherches ?</div>
+              <div class="qa">J'ai pour idée de trouver un ensemble confortable pour une activité physique pour ma conjointe. Je suis passé à côté des ensembles de tops de sport sans faire attention, après un premier tour j'ai posé la question à une vendeuse qui m'a emmené aux produits situés en entrée de magasin.</div>
+            </div>
+            <div class="qitem">
+              <div class="qq">Un truc qui t'a donné envie d'acheter ?</div>
+              <div class="qa">Couleurs assez basiques mais le produit a l'air qualitatif au toucher.</div>
+            </div>
+            <div class="qitem">
+              <div class="qq">Un truc qui t'a freiné ou déçu ?</div>
+              <div class="qa">Peu de tailles disponibles sur le portant, l'explication de la vendeuse est courte. J'ai expliqué que ma femme est déjà équipée de ce type de produit et que je cherche un soutien-gorge plus élaboré pour bouger… Elle m'enverra voir à la concurrence.</div>
+            </div>
+          </div>
+          <div class="msec">
+            <div class="mlbl">Synthèse</div>
+            <div class="mtxt">Les abords sont propres, l'entrée engageante. La vendeuse s'est déplacée pour m'accompagner — volonté de service réelle. L'accueil depuis la caisse crée de la distance, et l'orientation vers la concurrence en fin d'échange est la vraie fausse note de cette visite.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vitrine -->
+      <div class="acc-item" id="a3">
+        <button class="acc-btn" onclick="tog('a3')">
+          <span class="acc-icon">🏪</span>
+          <div class="acc-meta">
+            <div class="acc-cat">Vitrine</div>
+            <div class="acc-title">Extérieur &amp; vitrine</div>
+          </div>
+          <div class="acc-right"><span class="sdot mid"></span><span class="stxt mid">À travailler</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="msec">
+            <div class="mlbl">Évaluations</div>
+            <div class="evlist">
+              <div class="evitem"><span class="evdot mid"></span><span class="evlbl">Cohérence vitrine / comm digitale du moment</span><span class="evbadge mid">À surveiller</span></div>
+              <div class="evitem"><span class="evdot mid"></span><span class="evlbl">Identité colorée Tezenis respectée</span><span class="evbadge mid">À surveiller</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Lisibilité de l'offre depuis l'extérieur</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Propreté façade / éclairage / vitrine</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Comparaison avec la concurrence visible</span><span class="evbadge pos">Positif</span></div>
+            </div>
+          </div>
+          <div class="msec">
+            <div class="mlbl">Observations terrain</div>
+            <div class="mtxt">La vitrine en elle-même est préco mais je trouve dommage de ne pas voir de maillot de bain de l'extérieur alors que la marque communique dessus. Les mannequins visibles de l'extérieur portent des tenues dans un esprit "cozy", loin de ce que renvoie l'appli.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Merch -->
+      <div class="acc-item" id="a4">
+        <button class="acc-btn" onclick="tog('a4')">
+          <span class="acc-icon">👙</span>
+          <div class="acc-meta">
+            <div class="acc-cat">Merchandising</div>
+            <div class="acc-title">L'enjeu Tezenis</div>
+          </div>
+          <div class="acc-right"><span class="sdot mid"></span><span class="stxt mid">À travailler</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="msec">
+            <div class="mlbl">Évaluations</div>
+            <div class="evlist">
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Natural Lifting : visible, signé, prix clair ?</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot neg"></span><span class="evlbl">Maillots de bain : zone implantée pour la saison ?</span><span class="evbadge neg">Négatif</span></div>
+              <div class="evitem"><span class="evdot neg"></span><span class="evlbl">Bacs et présentoirs : pliage tenu, rangement par coloris ?</span><span class="evbadge neg">Négatif</span></div>
+              <div class="evitem"><span class="evdot mid"></span><span class="evlbl">Visibilité des tailles sur portants et bacs</span><span class="evbadge mid">À surveiller</span></div>
+              <div class="evitem"><span class="evdot mid"></span><span class="evlbl">Zones de cross-sell travaillées</span><span class="evbadge mid">À surveiller</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">ILV / PLV cohérente avec les campagnes en cours</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Cabines : propres, signalées, files gérées</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Visuels en mag : diversité des corps représentés ?</span><span class="evbadge pos">Positif</span></div>
+            </div>
+          </div>
+          <div class="msec">
+            <div class="mlbl">Observations terrain</div>
+            <div class="mtxt">Les maillots de bain sont mis en avant par la marque — j'ai remarqué sur un autre magasin Tezenis que la vitrine N2 montrait uniquement du maillot de bain. Sur le magasin de Toulouse Blagnac les maillots ont été implantés derrière la caisse — derrière un poteau.</div>
+          </div>
+          <div class="msec">
+            <div class="mlbl dr">Recommandation DR</div>
+            <div class="mtxt dr">1 — Faire prendre conscience à l'équipe qu'ils ne sont pas dans les attendus en terme de rangement/pliage : les présentoirs ne sont pas impeccables, nous sommes dans une période creuse et on devrait voir du personnel au réassort ou au rangement taille / propre.
+
+2 — Réfléchir à la cohérence d'implantation pour que la marque bénéficie partout du même message : Natural Lifting + Maillot de bain dès l'entrée.
+
+3 — Former sur les automatismes du merch auto vendeur : quel est le meilleur produit partenaire du produit X ? Quel effet sur le panier article ? Sur le chiffre ?</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equipe -->
+      <div class="acc-item" id="a5">
+        <button class="acc-btn" onclick="tog('a5')">
+          <span class="acc-icon">🧑‍🤝‍🧑</span>
+          <div class="acc-meta">
+            <div class="acc-cat">Management</div>
+            <div class="acc-title">Équipe &amp; comportements</div>
+          </div>
+          <div class="acc-right"><span class="sdot neg"></span><span class="stxt neg">Point faible</span></div>
+          <span class="chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="msec">
+            <div class="mlbl">Évaluations</div>
+            <div class="evlist">
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Accueil client : spontané et systématique ?</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot pos"></span><span class="evlbl">Connaissance produit Natural Lifting</span><span class="evbadge pos">Positif</span></div>
+              <div class="evitem"><span class="evdot neg"></span><span class="evlbl">Vente additionnelle observée ?</span><span class="evbadge neg">Négatif</span></div>
+              <div class="evitem"><span class="evdot neg"></span><span class="evlbl">Manager visible en surface, actif, pas en back</span><span class="evbadge neg">Négatif</span></div>
+              <div class="evitem"><span class="evdot none"></span><span class="evlbl">Gestion des moments de flux (file, cabines)</span><span class="evbadge none">Non évalué</span></div>
+              <div class="evitem"><span class="evdot neg"></span><span class="evlbl">Dynamique d'équipe : émulation ou ambiance molle ?</span><span class="evbadge neg">Négatif</span></div>
+            </div>
+          </div>
+          <div class="msec">
+            <div class="mlbl">Observations terrain</div>
+            <div class="mtxt">Je ne sais pas qui est le responsable de cette boutique, je pense qu'il·elle n'était pas présent(e). Mon ressenti sur l'équipe est mitigé : bonjour, déplacement avec le client sur la zone du produit recherché… c'est positif. Par contre, certains portants sont assez vides, et lors de ma demande on me dit qu'il y a du stock en réserve. Le client trop timide ou pressé n'ira pas demander : c'est "je vois je prends ou je vais chez le concurrent". Inactif — consciente des missions.</div>
+          </div>
+          <div class="msec">
+            <div class="mlbl dr">Recommandation DR</div>
+            <div class="mtxt dr">1. Accompagnement du store : connaît-il les points forts de son point de vente, de son équipe ? Connaît-il bien les indispensables demandés ? Comment véhicule-t-il ces impératifs auprès de son équipe ? Quelle est son organisation pour que tout soit fait ? Comment réagit-il quand ce n'est pas le cas ?
+
+2. S'assurer que le store ait formé ou forme son équipe, lors de réunion magasin ou en travaillant en training sur le terrain avec eux.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="foot">
+  <div class="footname">TEZENIS</div>
+  <div class="footdate">Toulouse Blagnac · mardi 31 mars 2026 · Candidature Youenn Thomas — Directeur Régional</div>
+</div>
+
+<script>
+function tog(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+</script>
+</body>
+</html>
